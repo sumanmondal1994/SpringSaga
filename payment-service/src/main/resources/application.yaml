@@ -1,0 +1,17 @@
+spring:
+  cloud:
+    function:
+      definition: processPayment
+    stream:
+      defaultBinder: kafka
+      bindings:
+        processPayment-in-0:
+          destination: order-event
+        processPayment-out-0:
+          destination: payment-event
+      kafka:
+        binder:
+          brokers: localhost:9094
+
+server:
+  port: 8082
